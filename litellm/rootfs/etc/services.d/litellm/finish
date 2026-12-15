@@ -1,0 +1,4 @@
+#!/usr/bin/execlineb -P
+# s6 invia SIGTERM automaticamente, questo serve solo se serve cleanup extra
+# LiteLLM gestisce SIGTERM nativamente per graceful shutdown
+echo "LiteLLM service stopping."

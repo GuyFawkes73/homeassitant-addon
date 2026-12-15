@@ -1,0 +1,29 @@
+{
+  "config": {
+    "log_level": {
+      "name": "Livello Log",
+      "description": "Verbosity dei log dell'add-on (trace è il più dettagliato, fatal solo errori critici)."
+    },
+    "port": {
+      "name": "Porta",
+      "description": "Porta TCP su cui LiteLLM espone l'API e l'Interfaccia Web (UI)."
+    },
+    "database_url": {
+      "name": "URL Database PostgreSQL",
+      "description": "Stringa di connessione PostgreSQL esterna (es. postgresql://user:pass@core-postgresql:5432/litellm o Supabase/Neon). Richiesto da LiteLLM per la persistenza."
+    },
+    "master_key": {
+      "name": "Master Key LiteLLM",
+      "description": "Chiave maestra per accesso Admin UI e gestione Virtual Keys. Lascia vuoto per auto-generarne una sicura (salvata in /data/.master_key)."
+    },
+    "litellm_config": {
+      "name": "Configurazione LiteLLM (YAML)",
+      "description": "Incolla qui la configurazione completa (model_list, router_settings, general_settings, litellm_settings). Usa la sintassi 'os.environ/NOME_VAR' per i segreti (es. api_key: os.environ/MIA_CHIAVE). In alternativa, poni un file in /config/litellm/config.yaml (ha priorità)."
+    },
+    "env_vars": {
+      "name": "Variabili d'Ambiente (API Keys)",
+      "description": "Definisci qui le coppie chiave/valore per le tue API Keys (es. GEMINI_API_KEY, OPENAI_API_KEY, OPENROUTER_API_KEY). Verranno iniettate come variabili d'ambiente per essere risolte da 'os.environ/...' nella configurazione YAML sopra."
+    }
+  }
+}
+

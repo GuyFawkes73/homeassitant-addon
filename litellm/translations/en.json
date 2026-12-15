@@ -1,0 +1,29 @@
+{
+  "config": {
+    "log_level": {
+      "name": "Log Level",
+      "description": "Verbosity of the add-on logs."
+    },
+    "port": {
+      "name": "Port",
+      "description": "Port for the LiteLLM API and Web UI."
+    },
+    "database_url": {
+      "name": "PostgreSQL Database URL",
+      "description": "External PostgreSQL connection string (e.g. postgresql://user:pass@core-postgresql:5432/litellm or Supabase/Neon). Required by LiteLLM for data persistence."
+    },
+    "master_key": {
+      "name": "LiteLLM Master Key",
+      "description": "Master Key for Admin UI and Key Management. Leave empty to auto-generate (stored in /data/.master_key)."
+    },
+    "litellm_config": {
+      "name": "LiteLLM Configuration (YAML)",
+      "description": "Paste your full config.yaml content here (model_list, router_settings, etc.). Use 'os.environ/VAR_NAME' for secrets. Alternatively, place a file at /config/litellm/config.yaml."
+    },
+    "env_vars": {
+      "name": "Environment Variables (API Keys)",
+      "description": "Define key-value pairs for API Keys (e.g., GEMINI_API_KEY, OPENAI_API_KEY). These are injected as environment variables for 'os.environ/...' resolution."
+    }
+  }
+}
+

@@ -1,0 +1,54 @@
+name: "LiteLLM Proxy"
+version: "1.0.0"
+slug: "litellm_proxy"
+description: "LiteLLM Proxy with External PostgreSQL database support for self-hosted LLM load balancing."
+url: "https://github.com/tuo-utente/tuo-repo-addons/tree/main/litellm"
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+ports:
+  4000/tcp: 4000
+ports_description:
+  4000/tcp: "LiteLLM API / Web UI"
+
+homeassistant_config:
+  - "ssl:rw"
+  - "config:rw"
+  - "addons:rw"
+  - "backup:rw"
+  - "share:rw"
+
+options:
+  log_level: "info"
+  port: 4000
+  database_url: "postgresql://postgres:homeassistant@db21ed7f-postgres-latest:5432/litellm"
+  master_key: ""
+  litellm_config: |
+    model_list: []
+    router_settings:
+      routing_strategy: usage-based-routing-v2
+      num_retries: 2
+      retry_after: 5
+      timeout: 60
+      allowed_fails: 1
+      cooldown_time: 65
+      fallbacks: []
+    general_settings:
+      master_key: "os.environ/LITELLM_MASTER_KEY"
+      database_url: "os.environ/DATABASE_URL"
+      infer_model_from_keys: false
+    litellm_settings:
+      drop_params: true
+      set_verbose: false
+
+schema:
+  log_level: "list(trace|debug|info|notice|warning|error|fatal)"
+  port: "port"
+  database_url: "str"
+  master_key: "password?"
+  litellm_config: "str?"
+
+image: "ghcr.io/guyfawkes73/{arch}-addon-litellm"
