@@ -5,11 +5,8 @@ slug: callattendant
 description: Phone blocker and voice message system
 url: "https://github.com/guyfawkes73/homeassitant-addon/callattendant"
 arch:
-  - armhf
-  - armv7
   - aarch64
   - amd64
-  - i386
 init: false
 ingress: true
 ports:
