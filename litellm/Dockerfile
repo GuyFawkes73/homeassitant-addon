@@ -1,4 +1,5 @@
-FROM ghcr.io/home-assistant/amd64-base-debian:trixie
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base-debian:trixie
+FROM ${BUILD_FROM}
 
 # Installazione dipendenze di sistema e compilazione Python 3.13
 
