@@ -1,5 +1,5 @@
 name: "LiteLLM Proxy"
-version: "1.0.1"
+version: "1.0.2"
 slug: "litellm_proxy"
 description: "LiteLLM Proxy with External PostgreSQL database support for self-hosted LLM load balancing."
 url: "https://github.com/tuo-utente/tuo-repo-addons/tree/main/litellm"
@@ -23,41 +23,12 @@ homeassistant_config:
 
 options:
   log_level: "info"
-  port: 4000
-  database_url: "postgresql://postgres:homeassistant@db21ed7f-postgres-latest:5432/litellm"
+  master_key: ""
+  salt_key: ""
+  database_url: "postgresql://postgres:pwd@host:5432/postgressdb"
   litellm_config: |
-    model_list:
-    - model_name: free-tier-smart
-      litellm_params:
-        model: gemini/gemini-3.1-flash-lite
-        api_key: api-key1
-        rpm: 15
-        tpm: 250000
-      model_info:
-        id: "google-gemini-flash"
-
-    - model_name: free-tier-fallback
-      litellm_params:
-        model: gemini/gemini-3.5-flash-lite
-        api_key: api-key2
-        rpm: 15
-        tpm: 250000
-      model_info:
-        id: "google-gemini-flash"
-
-    router_settings:
-      routing_strategy: usage-based-routing
-      num_retries: 2
-      retry_after: 5
-      timeout: 60
-      allowed_fails: 1
-      cooldown_time: 65
-      fallbacks:
-        - {"free-tier-smart": ["free-tier-fallback", "free-tier-lite"]}
-        - {"free-tier-fallback": ["free-tier-lite"]}
-
     general_settings:
-      master_key: "master-key"
+      store_model_in_db: true
       infer_model_from_keys: false
     litellm_settings:
       drop_params: true
@@ -65,7 +36,8 @@ options:
 
 schema:
   log_level: "list(trace|debug|info|notice|warning|error|fatal)"
-  port: "port"
+  master_key: "str"
+  salt_key: "str"
   database_url: "str"
   litellm_config: "str?"
 

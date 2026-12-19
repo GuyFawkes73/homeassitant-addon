@@ -21,47 +21,26 @@ export npm_config_cache="/tmp/.npm"
 mkdir -p /data/.cache /tmp/.npm
 chown -R litellm:litellm /data/.cache /tmp/.npm
 
-# 3. Gestione Secrets
-MASTER_KEY_FILE="/data/.master_key"
-if [[ ! -f "${MASTER_KEY_FILE}" ]]; then
-    NEW_KEY="sk-$(python3 -c "import secrets; print(secrets.token_hex(32))")"
-    echo "${NEW_KEY}" > "${MASTER_KEY_FILE}"
-    chmod 600 "${MASTER_KEY_FILE}"
-    chown litellm:litellm "${MASTER_KEY_FILE}"
-fi
-LITELLM_MASTER_KEY=$(cat "${MASTER_KEY_FILE}")
 
-# 4. Esporta Env Vars
-if bashio::config.has_value 'env_vars'; then
-    while IFS= read -r line; do
-        # Rimuovi spazi iniziali/finali
-        line=$(echo "$line" | xargs)
-        [[ -z "$line" || "$line" =~ ^# ]] && continue
-        # Esporta la variabile (es. GEMINI_API_KEY=tua_chiave)
-        export "$line"
-    done <<< "$(bashio::config 'env_vars')"
-fi
+LITELLM_MASTER_KEY=$(bashio::config 'master_key')
+LITELLM_SALT_KEY=$(bashio::config 'salt_key')
 
 export LITELLM_MASTER_KEY
+export LITELLM_SALT_KEY
 export DATABASE_URL
+export STORE_MODEL_IN_DB="True"
 
 # 5. Genera Configurazione Finale
-CONFIG_SOURCE="/config/litellm/config.yaml"
-CONFIG_OPTION=$(bashio::config 'litellm_config')
 CONFIG_TARGET="/data/litellm_config.yaml"
 
-if [[ -f "${CONFIG_SOURCE}" ]]; then
-    cp "${CONFIG_SOURCE}" "${CONFIG_TARGET}"
-else
-    echo "${CONFIG_OPTION}" > "${CONFIG_TARGET}"
-fi
+bashio::config 'litellm_config' > "${CONFIG_TARGET}"
+
 chown litellm:litellm "${CONFIG_TARGET}"
 
 # 6. Avvia LiteLLM
-PORT=$(bashio::config 'port')
 LOG_LEVEL=$(bashio::config 'log_level')
 
-bashio::log.info "Starting LiteLLM on port ${PORT} with external PostgreSQL database..."
+bashio::log.info "Starting LiteLLM on port 4000 with external PostgreSQL database..."
 
 DEBUG_FLAG=""
 if [[ "${LOG_LEVEL}" == "debug" || "${LOG_LEVEL}" == "trace" ]]; then
@@ -71,7 +50,7 @@ fi
 exec gosu litellm litellm \
     --config "${CONFIG_TARGET}" \
     --host 0.0.0.0 \
-    --port "${PORT}" \
+    --port 4000 \
     ${DEBUG_FLAG} \
     2>&1
 
