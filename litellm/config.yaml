@@ -1,5 +1,5 @@
 name: "LiteLLM Proxy"
-version: "1.0.2"
+version: "1.0.3"
 slug: "litellm_proxy"
 description: "LiteLLM Proxy with External PostgreSQL database support for self-hosted LLM load balancing."
 url: "https://github.com/tuo-utente/tuo-repo-addons/tree/main/litellm"
@@ -14,12 +14,7 @@ ports:
 ports_description:
   4000/tcp: "LiteLLM API / Web UI"
 
-homeassistant_config:
-  - "ssl:rw"
-  - "config:rw"
-  - "addons:rw"
-  - "backup:rw"
-  - "share:rw"
+
 
 options:
   log_level: "info"
